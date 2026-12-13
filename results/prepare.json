@@ -1,0 +1,100 @@
+{
+  "data": {
+    "genes_per_batch": {
+      "v1_3k": 32738,
+      "v3_10k": 33538
+    },
+    "cells_per_batch_raw": {
+      "v1_3k": 2700,
+      "v3_10k": 11769
+    },
+    "genes_shared": 30800,
+    "source": "10x",
+    "cells_after_qc": {
+      "v3_10k": 10826,
+      "v1_3k": 2631
+    },
+    "genes_after_qc": 19278,
+    "n_hvg": 2000,
+    "n_pcs": 30
+  },
+  "qc_thresholds": [
+    {
+      "batch": "v1_3k",
+      "min_counts": 405.06030855867203,
+      "max_counts": 11734.91962849759,
+      "min_genes": 247.72213703573038,
+      "max_genes": 2630.37414224605,
+      "max_pct_mt": 5.0,
+      "cells_before": 2700,
+      "cells_after": 2631,
+      "median_counts_kept": 2199.0,
+      "median_genes_kept": 811.0
+    },
+    {
+      "batch": "v3_10k",
+      "min_counts": 557.2523503711545,
+      "max_counts": 74776.17612218295,
+      "min_genes": 297.97022033485274,
+      "max_genes": 11783.213812512906,
+      "max_pct_mt": 16.559330131244657,
+      "cells_before": 11769,
+      "cells_after": 10826,
+      "median_counts_kept": 6707.0,
+      "median_genes_kept": 1930.0
+    }
+  ],
+  "annotation": {
+    "method": "celltypist",
+    "counts": {
+      "CD4 T": {
+        "v1_3k": 1078,
+        "v3_10k": 2973
+      },
+      "CD8 T": {
+        "v1_3k": 273,
+        "v3_10k": 1526
+      },
+      "NK": {
+        "v1_3k": 252,
+        "v3_10k": 613
+      },
+      "B": {
+        "v1_3k": 342,
+        "v3_10k": 1544
+      },
+      "CD14 Mono": {
+        "v1_3k": 425,
+        "v3_10k": 3227
+      },
+      "FCGR3A Mono": {
+        "v1_3k": 209,
+        "v3_10k": 515
+      },
+      "cDC": {
+        "v1_3k": 38,
+        "v3_10k": 175
+      },
+      "pDC": {
+        "v1_3k": 0,
+        "v3_10k": 83
+      },
+      "Platelet": {
+        "v1_3k": 14,
+        "v3_10k": 155
+      },
+      "Other": {
+        "v1_3k": 0,
+        "v3_10k": 15
+      }
+    },
+    "n_other": 15,
+    "agreement_celltypist_vs_markers": {
+      "v1_3k": 0.6985936906119347,
+      "v3_10k": 0.9631856442512257
+    }
+  },
+  "runtime_sec": {
+    "prepare": 161.3
+  }
+}

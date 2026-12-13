@@ -1,0 +1,30 @@
+# Exact versions the pipeline was tested with (Python 3.13, Linux, CPU).
+# On Python 3.12 (e.g. Google Colab) use requirements-py312.txt instead.
+# torch is pulled in by scvi-tools. For a smaller CPU-only install, run first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+scanpy==1.13.0
+anndata==0.14.0
+scvi-tools==1.5.3
+lightning==2.6.6
+harmonypy==0.2.0   # pure Python: 2.x needs a C++ compiler on Windows
+scib-metrics==0.6.3
+jax==0.12.1
+jaxlib==0.12.1
+celltypist==1.7.1
+scikit-learn==1.9.1
+scikit-misc==0.5.3
+leidenalg==0.12.0
+igraph==1.0.0
+umap-learn==0.6.0
+pynndescent==0.8.0
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+h5py==3.16.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+Jinja2==3.1.6
+# notebooks
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

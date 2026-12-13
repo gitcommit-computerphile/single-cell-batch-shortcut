@@ -1,0 +1,27 @@
+{
+  "harmony_sec": [
+    3.8,
+    2.8,
+    2.7
+  ],
+  "scvi_sec": [
+    308.7,
+    296.2,
+    296.3
+  ],
+  "scvi": [
+    {
+      "epochs_trained": 200,
+      "final_elbo_validation": 945.6513061523438
+    },
+    {
+      "epochs_trained": 200,
+      "final_elbo_validation": 957.9265747070312
+    },
+    {
+      "epochs_trained": 200,
+      "final_elbo_validation": 926.8209838867188
+    }
+  ],
+  "runtime_sec": 934.4
+}

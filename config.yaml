@@ -1,0 +1,83 @@
+# All tunable choices of the study live here. Every number in the README is
+# produced by `python scripts/run_all.py` from these settings.
+
+seed: 0
+
+paths:                       # relative to the repo root
+  data_dir: data
+  processed_dir: data/processed
+  results_dir: results
+  figures_dir: figures
+  readme: README.md
+
+data:
+  # "10x"       -> PBMC 3k (v1 chemistry) + PBMC 10k (v3 chemistry)   [default]
+  # "scvi"      -> scvi.data.pbmc_dataset() (PBMC 4k + 8k), used only if you choose it
+  # "synthetic" -> small simulated two-batch dataset (smoke test / CI only)
+  source: 10x
+  pbmc10k_url: https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_10k_v3/pbmc_10k_v3_filtered_feature_bc_matrix.h5
+  batch_names:               # display names of the two batches
+    pbmc3k: v1_3k
+    pbmc10k: v3_10k
+
+qc:
+  min_genes: 200             # hard floor from the brief
+  min_cells: 3               # genes detected in fewer cells are dropped
+  n_mads_counts: 5           # per-batch outlier bounds on log total counts
+  n_mads_genes: 5            # per-batch outlier bounds on log genes detected
+  n_mads_mito: 3             # per-batch upper bound on % mitochondrial reads ...
+  mito_floor_pct: 5          # ... never stricter than this
+  mito_cap_pct: 20           # ... never looser than this
+  doublets: false            # true = run Scrublet per batch and drop predicted doublets
+
+preprocess:
+  n_hvg: 2000
+  n_pcs: 30
+  target_sum: 10000
+
+annotation:
+  method: celltypist         # "celltypist" or "markers"
+  celltypist_model: Immune_All_Low.pkl
+  majority_voting: true
+  marker_leiden_resolution: 2.0   # over-cluster so rare types get their own cluster
+  cross_check_with_markers: true  # report agreement between CellTypist and markers
+
+integration:
+  n_latent: 30               # scVI latent size = number of PCs, for a fair comparison
+  harmony_max_iter: 20
+  scvi_max_epochs: 200
+  scvi_n_layers: 2
+  scvi_batch_size: 256
+  seeds: [0, 1, 2]           # Harmony and scVI are run once per seed
+
+evaluation:
+  cv_folds: 5
+  min_cells_per_type_per_batch: 20   # for within-type batch probes and cross-batch tests
+  knn_k: 15
+  rare_types: [Platelet, cDC, pDC]
+  scib_n_jobs: -1
+
+# `python scripts/run_all.py --smoke` merges these overrides on top of the
+# settings above. Smoke mode uses simulated data and never touches results/ or figures/.
+smoke:
+  overrides:
+    paths:
+      processed_dir: data/processed_smoke
+      results_dir: results_smoke
+      figures_dir: figures_smoke
+      readme: results_smoke/README_smoke.md
+    data:
+      source: synthetic
+      synthetic_cells: [700, 1400]
+    preprocess:
+      n_hvg: 600
+    annotation:
+      method: markers
+      marker_leiden_resolution: 1.0
+      cross_check_with_markers: false
+    integration:
+      scvi_max_epochs: 5
+      seeds: [0, 1]
+    evaluation:
+      cv_folds: 3
+      min_cells_per_type_per_batch: 10

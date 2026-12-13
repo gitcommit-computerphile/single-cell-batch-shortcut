@@ -1,0 +1,33 @@
+batch,cell_type_fine,cell_type,n_cells
+v1_3k,B cells,B,342
+v1_3k,CD16+ NK cells,NK,136
+v1_3k,Classical monocytes,CD14 Mono,425
+v1_3k,DC,cDC,38
+v1_3k,MAIT cells,CD8 T,88
+v1_3k,Megakaryocytes/platelets,Platelet,14
+v1_3k,NK cells,NK,116
+v1_3k,Non-classical monocytes,FCGR3A Mono,209
+v1_3k,Regulatory T cells,CD4 T,21
+v1_3k,Tcm/Naive cytotoxic T cells,CD8 T,147
+v1_3k,Tcm/Naive helper T cells,CD4 T,1019
+v1_3k,Tem/Effector helper T cells,CD4 T,38
+v1_3k,Tem/Trm cytotoxic T cells,CD8 T,38
+v3_10k,CD16+ NK cells,NK,613
+v3_10k,Classical monocytes,CD14 Mono,3227
+v3_10k,DC1,cDC,16
+v3_10k,DC2,cDC,159
+v3_10k,ILC3,Other,15
+v3_10k,MAIT cells,CD8 T,791
+v3_10k,Megakaryocyte precursor,Platelet,28
+v3_10k,Megakaryocytes/platelets,Platelet,127
+v3_10k,Memory B cells,B,468
+v3_10k,Naive B cells,B,1056
+v3_10k,Non-classical monocytes,FCGR3A Mono,515
+v3_10k,Plasma cells,B,20
+v3_10k,Regulatory T cells,CD4 T,121
+v3_10k,Tcm/Naive cytotoxic T cells,CD8 T,337
+v3_10k,Tcm/Naive helper T cells,CD4 T,2055
+v3_10k,Tem/Effector helper T cells,CD4 T,797
+v3_10k,Tem/Temra cytotoxic T cells,CD8 T,214
+v3_10k,Tem/Trm cytotoxic T cells,CD8 T,184
+v3_10k,pDC,pDC,83

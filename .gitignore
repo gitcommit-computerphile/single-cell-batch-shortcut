@@ -1,0 +1,14 @@
+# downloaded data and cached AnnData (large; re-created by the pipeline)
+data/
+*.h5ad
+*.h5
+# smoke-test outputs (simulated data, never part of the report)
+results_smoke/
+figures_smoke/
+# training logs and caches
+lightning_logs/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+# virtual environment
+.venv/

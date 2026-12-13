@@ -1,0 +1,22 @@
+name: smoke-test
+
+# Runs the full pipeline on a small simulated dataset to prove it executes
+# end to end. Real results are produced locally/Colab and committed.
+on: [push, pull_request]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Run pipeline on simulated data
+        run: python scripts/run_all.py --smoke
