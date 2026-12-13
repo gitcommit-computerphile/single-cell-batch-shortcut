@@ -136,8 +136,8 @@ def fig_umap_grid(adata, out: Path) -> str:
 
 
 def fig_headline(m: dict, out: Path) -> str:
-    """Within-type batch predictability (down = better) vs cross-batch
-    cell-type macro-F1 (right = better)."""
+    """Within-type batch predictability (down = better) vs cross batch
+    cell type macro F1 (right = better)."""
     fig, ax = plt.subplots(figsize=(6.2, 4.6))
     probes, nc = m["probes"], m["negative_control"]
     for method in METHODS:
@@ -150,10 +150,10 @@ def fig_headline(m: dict, out: Path) -> str:
     ncv = nc["Uncorrected"]["batch_within_type_logreg"]["mean"]
     if ncv is not None:
         ax.axhline(100 * ncv, color=PALETTE[1], ls="--", lw=1)
-        ax.text(ax.get_xlim()[1], 100 * ncv, "pseudo-batch control ", va="top", ha="right", fontsize=8, color=INK)
-    ax.set_xlabel("Cross-batch cell-type macro-F1 (train one batch, test the other)")
+        ax.text(ax.get_xlim()[1], 100 * ncv, "fake batch control ", va="top", ha="right", fontsize=8, color=INK)
+    ax.set_xlabel("Cross batch cell type macro F1 (train one batch, test the other)")
     ax.set_ylabel("Batch predictable within a cell type (%)")
-    ax.set_title("Batch shortcut vs cell-type transfer, per method")
+    ax.set_title("Batch shortcut vs cell type transfer, per method")
     ax.grid(True)
     ax.text(0, -0.2, "Linear probe, balanced classes. Error bars: SD over seeds × CV folds (y), seeds × directions (x).",
             transform=ax.transAxes, fontsize=7.5, color=INK2)
@@ -189,7 +189,7 @@ def fig_shortcut(m: dict, out: Path) -> str:
     a1.set_title("Can a probe tell which batch a cell came from? (lower = better)")
     a1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, fontsize=8.5)
     _bars(a2, [("within-batch CV", *col("celltype_macro_f1")),
-               ("cross-batch transfer", *col("cross_batch_macro_f1"))], "Macro-F1 (%)")
+               ("cross batch transfer", *col("cross_batch_macro_f1"))], "Macro-F1 (%)")
     a2.set_title("Can a probe tell the cell type? (higher = better)")
     a2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8.5)
     fig.tight_layout()
@@ -256,8 +256,8 @@ def fig_rare_types(m: dict, out: Path) -> str:
                         for k in METHODS}, index=[lab[t] for t in rec_types])
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 0.45 * len(types) + 1.8))
     _heat(a1, pur, "kNN purity: share of neighbours with the same type", rare)
-    _heat(a2, rec, "Cross-batch recall per type (mean of both directions)", rare)
-    fig.suptitle("Over-correction check (bold = rare types; n = cells per batch)", y=1.02, fontsize=12, fontweight="bold")
+    _heat(a2, rec, "Cross batch recall per type (mean of both directions)", rare)
+    fig.suptitle("Overcorrection check (bold = rare types; n = cells per batch)", y=1.02, fontsize=12, fontweight="bold")
     fig.tight_layout()
     return _save(fig, out)
 
@@ -277,7 +277,7 @@ def make_all(adata, m: dict, cell_table, thresholds, fig_dir: str) -> list[str]:
 
 
 def plot_scvi_sensitivity(df: pd.DataFrame, curves: dict, out: Path) -> str:
-    """Left: within-type batch predictability per variant (linear and kNN).
+    """Left: within type batch predictability per variant (linear and kNN).
     Right: scVI validation loss per epoch, to show whether training converged."""
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.8), gridspec_kw={"width_ratios": [1.5, 1]})
     y = np.arange(len(df))

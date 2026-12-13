@@ -77,7 +77,7 @@ def main(smoke: bool = False) -> None:
             row[m] = float(np.mean(vals[m]))
             row[m + "_sd"] = float(np.std(vals[m], ddof=1)) if len(vals[m]) > 1 else None
         rows.append(row)
-        logging.info("%s: within-type batch (linear) %.3f, kNN %.3f, cross-batch F1 %.3f",
+        logging.info("%s: within type batch (linear) %.3f, kNN %.3f, cross batch F1 %.3f",
                      name, row["batch_within_type_logreg"], row["batch_within_type_knn"], row["cross_batch_macro_f1"])
 
     main_info = json.loads((res_dir / "integration.json").read_text())["scvi"][0]

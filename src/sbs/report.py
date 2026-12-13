@@ -42,7 +42,7 @@ def observations(m: dict) -> list[str]:
     obs.append(
         f"Before correction a linear probe can tell the batch {ms(u['batch_global_logreg'])} of the time "
         f"(balanced accuracy), and {ms(u['batch_within_type_logreg'])} when I only compare cells of the same type. "
-        f"Chance is 50%, and the fake-batch control gets {ms(nc['Uncorrected']['batch_within_type_logreg'])}."
+        f"Chance is 50%, and the fake batch control gets {ms(nc['Uncorrected']['batch_within_type_logreg'])}."
     )
     for k in METHODS[1:]:
         lin, knn = p[k]["batch_within_type_logreg"]["mean"], p[k]["batch_within_type_knn"]["mean"]
@@ -62,7 +62,7 @@ def observations(m: dict) -> list[str]:
     for k in METHODS[1:]:
         a, b = u["cross_batch_macro_f1"]["mean"], p[k]["cross_batch_macro_f1"]["mean"]
         if a is not None and b is not None:
-            obs.append(f"Cross-batch cell-type macro-F1: {a:.3f} uncorrected and {b:.3f} with {k} "
+            obs.append(f"Cross batch cell type macro F1: {a:.3f} uncorrected and {b:.3f} with {k} "
                        f"({'+' if b >= a else ''}{b - a:.3f}).")
     pt = m["per_type"]
     for t in m.get("rare_types", []):
@@ -86,8 +86,8 @@ def build_context(m: dict, cfg: dict, readme_dir: Path) -> dict:
         f"Before correction a classifier could tell which batch a cell came from "
         f"{pct(u['batch_within_type_logreg']['mean'], 1)} of the time, even within the same cell type. After Harmony "
         f"that dropped to {pct(h['batch_within_type_logreg']['mean'], 1)} (chance is 50%) and after scVI to "
-        f"{pct(s['batch_within_type_logreg']['mean'], 1)}. A cell-type classifier trained on one batch and tested on the "
-        f"other went from {u['cross_batch_macro_f1']['mean']:.2f} macro-F1 to {h['cross_batch_macro_f1']['mean']:.2f} "
+        f"{pct(s['batch_within_type_logreg']['mean'], 1)}. A cell type classifier trained on one batch and tested on the "
+        f"other went from {u['cross_batch_macro_f1']['mean']:.2f} macro F1 to {h['cross_batch_macro_f1']['mean']:.2f} "
         f"(Harmony) and {s['cross_batch_macro_f1']['mean']:.2f} (scVI)."
     )
     ctx["k"] = {
@@ -122,14 +122,14 @@ def build_context(m: dict, cfg: dict, readme_dir: Path) -> dict:
         ("Batch, all cells (kNN)", "batch_global_knn", "↓ (50% = chance)"),
         ("Batch, within cell type (linear)", "batch_within_type_logreg", "↓ (50% = chance)"),
         ("Batch, within cell type (kNN)", "batch_within_type_knn", "↓ (50% = chance)"),
-        ("Cell type, within one batch (macro-F1)", "celltype_macro_f1", "↑"),
-        ("Cell type, train one batch, test the other (macro-F1)", "cross_batch_macro_f1", "↑"),
+        ("Cell type, within one batch (macro F1)", "celltype_macro_f1", "↑"),
+        ("Cell type, train one batch, test the other (macro F1)", "cross_batch_macro_f1", "↑"),
     ]
     ctx["probe_table"] = md_table(["Probe", "Better"] + METHODS,
                                   [[name, better] + [ms(p[k][key]) for k in METHODS] for name, key, better in rows])
     nc = m["negative_control"]
     ctx["negctrl_table"] = md_table(
-        ["Probe on pseudo-batches"] + METHODS,
+        ["Probe on fake batches"] + METHODS,
         [[f"{scope} ({'linear' if kind == 'logreg' else 'kNN'})"] + [ms(nc[k][f"batch_{key}_{kind}"]) for k in METHODS]
          for scope, key in (("all cells", "global"), ("within type", "within_type")) for kind in ("logreg", "knn")])
     dirs = [k for k in p["Uncorrected"] if k.startswith("cross_batch_macro_f1__")]
@@ -147,7 +147,7 @@ def build_context(m: dict, cfg: dict, readme_dir: Path) -> dict:
         sens = json.loads(sens_path.read_text())
         ctx["sensitivity_table"] = md_table(
             ["Variant (seed 0)", "Batch within type, linear ↓", "Batch within type, kNN ↓",
-             "Cross-batch macro-F1 ↑", "Epochs trained"],
+             "Cross batch macro F1 ↑", "Epochs trained"],
             [[r["variant"], pct(r["batch_within_type_logreg"], 1), pct(r["batch_within_type_knn"], 1),
               f"{r['cross_batch_macro_f1']:.3f}", r.get("epochs_trained") or (sens.get("main_run_epochs") if "main run" in r["variant"] else "")] for r in sens["rows"]])
         by = {r["variant"]: r for r in sens["rows"]}
